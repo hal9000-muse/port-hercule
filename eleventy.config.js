@@ -4,7 +4,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("notices", (collectionApi) =>
     collectionApi
       .getFilteredByGlob("src/notices/*/index.html")
-      .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
+      .sort((a, b) => new Date(b.data.updated ?? b.data.date) - new Date(a.data.updated ?? a.data.date))
   );
   eleventyConfig.addFilter("dateSlash", (date) => {
     const d = new Date(date);
