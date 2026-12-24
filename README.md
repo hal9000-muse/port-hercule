@@ -10,6 +10,8 @@ port-hercule.jp（Tumblr版）と並行する静的サイトです。Eleventyで
 - `src/index.njk` — トップページ（お知らせ一覧の枠）
 - `src/notices/` — お知らせ1件につき1フォルダ（本文 `index.html` と写真を同じフォルダに置く）
 - `src/concept.njk` / `src/item.njk` / `src/store.njk` — 静的3ページの本文
+- `src/_data/sweets.json` — お菓子の商品データ（英名・和名・写真・説明）。並び順はファイル内の順序です。商品の追加・削除・並び替えはこのファイルの編集だけでできます。写真は `src/item-images/` に入れて、ファイル名を `image` に書いてください
+- `src/_includes/sweets.njk` — 商品1件分の表示テンプレート
 - `src/404.html` — 404ページ
 - `assets/` — CSS・JS・画像・フォント（そのままコピーされます）
 - `.github/workflows/deploy.yml` — push時にビルドしてPagesへデプロイ

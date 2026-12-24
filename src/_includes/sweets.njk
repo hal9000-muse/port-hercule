@@ -1,0 +1,18 @@
+<div id="sweetslist">
+  {% for sweet in sweets %}
+  <div class="sweets">
+    <div class="summary">
+      <div class="name">
+        <div class="en">{{ sweet.en }}</div>
+        <div class="jp">{{ sweet.jp }}</div>
+      </div>
+      <div class="image">
+        <img src="{{ root }}item-images/{{ sweet.image }}">
+      </div>
+    </div>
+    {% for description in sweet.descriptions %}
+    <p class="description">{{ description }}</p>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>

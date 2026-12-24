@@ -1,6 +1,7 @@
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("src/notices/**/*.{jpg,jpeg,png,gif,webp}");
+  eleventyConfig.addPassthroughCopy({ "src/item-images": "item-images" });
   eleventyConfig.addCollection("notices", (collectionApi) =>
     collectionApi
       .getFilteredByGlob("src/notices/*/index.html")
