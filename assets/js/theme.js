@@ -1,6 +1,6 @@
 $(function() {
             
-            $(".swipeshow").slick({
+            if ($(".swipeshow").length) $(".swipeshow").slick({
                 autoplay: true,
                 autoplaySpeed: 3500,
                 speed: 750,
@@ -38,6 +38,11 @@ $(function() {
             });
 
             // follow‐up control
+            // Loading画面はwindow loadで消すが、リロード時にloadが
+            // 完了しない/取りこぼすと残り続けるため、保険を入れる
+            setTimeout(function() {
+                $('section#loading').fadeOut(400);
+            }, 3000);
             $(window).on('load', function() {
                 console.log('Event(load) fired.')
                 window_width  = $(window).width();
