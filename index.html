@@ -56,7 +56,7 @@
         <script type="text/javascript" src="assets/js/slick.min.js"></script>
 
         
-        <script src="assets/js/theme.js"></script>
+        <script src="assets/js/theme.js?v=2"></script>
 
         <link rel="stylesheet" href="assets/css/theme.css">
     </head>
@@ -408,12 +408,19 @@
     <!--===================-->
     <!-- Photoswipe(begin) -->
     <!--===================-->
-    <script src="assets/js/photoswipe-dom.js"></script>
+    <script src="assets/js/photoswipe-dom.js?v=2"></script>
 
     <!--=================-->
     <!-- Photoswipe(end) -->
     <!--=================-->
 
+    <script>
+    // ローディング画面の保険（jQuery/theme.jsに依存しない）
+    setTimeout(function() {
+        var el = document.getElementById('loading');
+        if (el) el.style.display = 'none';
+    }, 3000);
+    </script>
 </body>
 
 </html>
