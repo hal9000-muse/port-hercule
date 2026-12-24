@@ -1,0 +1,368 @@
+/* PORT HERCULE — static site (GitHub Pages)
+   Tumblr版の見た目を、不要なタグ・スクリプトなしで再現したもの。 */
+
+:root {
+  --turquoise: #35c4c4;
+  --turquoise-dark: #2aa9a9;
+  --ink: #333333;
+  --muted: #8a8a8a;
+  --navy: #3b4a6b;
+  --line: #e3e3e3;
+  --content-width: 920px;
+  --header-height: 60px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic,
+    "Noto Sans JP", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+
+/* ---------- header ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--header-height);
+  background: var(--turquoise);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  z-index: 50;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.brand-mark { display: flex; gap: 5px; }
+.brand-mark span {
+  display: block;
+  width: 4px;
+  height: 26px;
+  background: #fff;
+}
+
+.brand-name {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 200;
+  letter-spacing: 0.32em;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.menu-button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.menu-button span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #fff;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+body.menu-open .menu-button span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+body.menu-open .menu-button span:nth-child(2) { opacity: 0; }
+body.menu-open .menu-button span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ---------- overlay menu ---------- */
+.site-menu {
+  position: fixed;
+  inset: 0;
+  background: var(--turquoise);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+body.menu-open .site-menu { opacity: 1; pointer-events: auto; }
+
+.site-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 19px;
+  letter-spacing: 0.18em;
+  padding: 10px 16px;
+}
+.site-menu a:hover { opacity: 0.75; }
+.site-menu .menu-en {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 200;
+  letter-spacing: 0.32em;
+}
+.site-menu .menu-sns {
+  margin-top: 26px;
+  display: flex;
+  gap: 28px;
+}
+.site-menu .menu-sns a { font-size: 13px; letter-spacing: 0.14em; }
+
+/* ---------- hero (top page) ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  background: var(--turquoise);
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-slide.active { opacity: 1; }
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-slide.plain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  background: var(--turquoise);
+  color: #fff;
+}
+.hero-slide.plain .brand-mark span { width: 7px; height: 74px; }
+.hero-slide.plain .brand-mark { gap: 10px; }
+.hero-slide.plain .hero-name {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 200;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  font-size: clamp(26px, 6vw, 52px);
+  text-align: center;
+}
+.hero-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 2;
+}
+.hero-dots button {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+.hero-dots button.active { background: #fff; }
+
+/* ---------- page layout ---------- */
+main { padding-top: var(--header-height); }
+main.has-hero { padding-top: 0; }
+
+.content {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 64px 22px 90px;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  margin: 0 0 14px;
+}
+
+.title-rule {
+  position: relative;
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0 auto 54px;
+  max-width: 560px;
+}
+.title-rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border: 1px solid #c9c9c9;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.script-heading {
+  text-align: center;
+  margin: 64px 0 30px;
+}
+.script-heading .en {
+  display: block;
+  font-family: "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
+  color: var(--navy);
+  font-size: 40px;
+  line-height: 1.2;
+}
+.script-heading .jp {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  margin-top: 4px;
+}
+
+.lead-photo { margin: 0 0 10px; }
+.lead-photo img { width: 100%; }
+
+p { margin: 0 0 1.4em; }
+.center { text-align: center; }
+strong { font-weight: 700; }
+
+/* ---------- news ---------- */
+.news-article { margin: 0 0 84px; }
+.news-date {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  margin: 0 0 6px;
+}
+.news-title {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 30px;
+}
+.news-body p { margin: 0 0 0.9em; }
+.news-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 34px;
+}
+.news-photos figure { margin: 0; }
+.news-photos img { width: 100%; height: 100%; object-fit: cover; }
+.news-photos.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
+s { text-decoration-thickness: 1px; }
+
+/* ---------- items ---------- */
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 46px 34px;
+  margin-top: 56px;
+}
+.item-card { text-align: center; }
+.item-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.item-card .en {
+  font-family: "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
+  color: var(--navy);
+  font-size: 30px;
+  line-height: 1.25;
+  margin: 18px 0 2px;
+}
+.item-card .jp {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin: 0 0 12px;
+}
+.item-card p { font-size: 14px; margin: 0 0 0.7em; text-align: left; }
+.item-card .badge { text-align: center; color: var(--turquoise-dark); font-weight: 700; }
+
+/* ---------- store ---------- */
+.store-name { text-align: center; margin-bottom: 40px; }
+.store-name .en {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 200;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  font-size: 26px;
+  margin: 0;
+}
+.store-name .jp { margin: 6px 0 0; letter-spacing: 0.2em; }
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 56px;
+}
+.info-table th,
+.info-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 10px;
+  vertical-align: top;
+  text-align: left;
+}
+.info-table th {
+  width: 130px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.map-frame {
+  width: 100%;
+  height: 420px;
+  border: 0;
+  margin: 10px 0 56px;
+}
+.map-heading {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin: 0 0 18px;
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 40px 22px 54px;
+  text-align: center;
+}
+.site-footer .brand-mark { justify-content: center; margin-bottom: 16px; }
+.site-footer .brand-mark span { background: var(--turquoise); height: 22px; }
+.site-footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 30px; }
+.site-footer a { text-decoration: none; font-size: 13.5px; letter-spacing: 0.14em; }
+.site-footer a:hover { color: var(--turquoise-dark); }
+.site-footer .sns { margin-top: 20px; display: flex; justify-content: center; gap: 30px; }
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .content { padding: 48px 20px 70px; }
+  .info-table th { width: 96px; }
+  .map-frame { height: 320px; }
+  .brand-name { font-size: 15px; }
+}
