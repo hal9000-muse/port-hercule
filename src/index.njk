@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: PORT HERCULE
+bodyClass: regular index-page
+currentPage: home
+root: ""
+hero: true
+permalink: /
+---
+<h1 class="headline">お知らせ</h1>
+{% for notice in collections.notices %}
+<article class="homepage text not-page">
+  <div class="post-wrapper clearfix">
+    <section class="post">
+      <div class="post-date">{{ notice.date | dateSlash }}</div>
+      <div class="post-content">
+        <div class="body-text"><h2>{{ notice.data.title }}</h2>
+{{ notice.templateContent | safe }}
+        </div>
+      </div>
+    </section>
+  </div>
+</article>
+{% endfor %}

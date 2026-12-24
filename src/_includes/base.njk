@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8">
+        <title>{{ title }}</title>
+        <meta property="og:image" content="https://hal9000-muse.github.io/port-hercule/assets/img/avatar_21358b0c4a34_128.pnj">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <meta name="theme-color" content="#3dcfd4">
+        <link rel="shortcut icon" href="{{ root }}assets/img/avatar_21358b0c4a34_128.pnj">
+        <link rel="apple-touch-icon-precomposed" href="{{ root }}assets/img/avatar_21358b0c4a34_128.pnj">
+        <link rel="stylesheet" href="{{ root }}assets/css/main-min.css">
+        <!-- Photoswipe begin -->
+        <link rel="stylesheet" href="{{ root }}assets/css/photoswipe.css">
+        <link rel="stylesheet" href="{{ root }}assets/css/default-skin.css">
+        <script src="{{ root }}assets/js/photoswipe.min.js"></script>
+        <script src="{{ root }}assets/js/photoswipe-ui-default.min.js"></script>
+        <!-- Photoswipe end -->
+        <script type="text/javascript" src="{{ root }}assets/js/jquery-3.2.1.min.js"></script>
+        <script src="{{ root }}assets/js/object-fit-images.js"></script>
+        <link rel="stylesheet" type="text/css" href="{{ root }}assets/css/slick.css"/>
+        <script type="text/javascript" src="{{ root }}assets/js/slick.min.js"></script>
+        <script src="{{ root }}assets/js/theme.js?v=2"></script>
+        <link rel="stylesheet" href="{{ root }}assets/css/theme.css">
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:description" content="" />
+        <meta name="twitter:title" content="PORT HERCULE" />
+    </head>
+    <body class="{{ bodyClass }}">
+        <section id="loading"><img id="logo" src="{{ root }}assets/img/tumblr_static_4v1jpo6e8syso00s44soco44w.png" /><div class="loader">Loading...</div></section>
+        <section id="itemlistbackground"></section>
+        <section id="page">
+{% if hero %}
+            <header id="header" class="top-blog-header">
+                <div class="swipeshow">
+                    <div><img src="{{ root }}assets/img/tumblr_static_6xe7djhjfn0okgw0gwokco8w8_2048_v2.jpg" /></div>
+                    <div><img src="{{ root }}assets/img/tumblr_static_eldb0fq52g8o8cw0o0o04wkk8.jpg" /></div>
+                    <div><img src="{{ root }}assets/img/tumblr_static_25ajmhhplpno0g4oko00ksg8g.jpg" /></div>
+                    <div><img src="{{ root }}assets/img/tumblr_static_3cdkzx5f6fggo4g8k44k8w4ow.jpg" /></div>
+                    <div><img src="{{ root }}assets/img/tumblr_static_7r26999y1dkwk8cwkk4c04484.jpg" /></div>
+                </div>
+            </header>
+{% endif %}
+            <div id="navigation-wrapper">
+                <nav id="menu">
+                    <img id="logo" src="{{ root }}assets/img/tumblr_static_4v1jpo6e8syso00s44soco44w.png" />
+                    <ul id="itemlist">
+                        <li{% if currentPage == "home" %} class="current-page"{% endif %}>
+                            <a href="{{ root }}index.html">HOME</a>
+                        </li>
+                        <li{% if currentPage == "concept" %} class="current-page"{% endif %}>
+                            <a href="{{ root }}concept/index.html">コンセプト</a>
+                        </li>
+                        <li{% if currentPage == "item" %} class="current-page"{% endif %}>
+                            <a href="{{ root }}item/index.html">お菓子のご紹介</a>
+                        </li>
+                        <li{% if currentPage == "store" %} class="current-page"{% endif %}>
+                            <a href="{{ root }}store/index.html">店舗情報</a>
+                        </li>
+                        <li class="snslink">
+                            <a href="http://instagram.com/port_hercule/"><img class="snslogo" src="{{ root }}assets/img/logo_instagram_504.png" /></a>
+                            <a href="http://line.me/R/msg/text/?http://port-hercule.jp"><img class="snslogo" src="{{ root }}assets/img/logo_line_473.png" /></a>
+                        </li>
+                    </ul>
+                    <div class="hamburger">
+                        <div>
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div><!--hamburger -->
+                </nav>
+            </div>
+            <section id="posts" class="content clearfix  avatar-hidden show-nav">
+                <div class="container">
+                    <div class="main">
+{{ content | safe }}
+                    </div> <!-- .main -->
+                </div> <!-- .container -->
+            </section><!-- posts -->
+            <footer id="footer" class="content clearfix">
+{% if hero %}
+                    <div id="pagination">
+                        <div class="loader"><div class="loader-bar"></div><div class="loader-bar"></div><div class="loader-bar"></div></div>
+                    </div>
+{% endif %}
+            </footer>
+        </section>
+    <!-- Photoswipe(begin) -->
+    <script src="{{ root }}assets/js/photoswipe-dom.js?v=2"></script>
+    <!-- Photoswipe(end) -->
+    <script>
+    // ローディング画面の保険（jQuery/theme.jsに依存しない）
+    setTimeout(function() {
+        var el = document.getElementById('loading');
+        if (el) el.style.display = 'none';
+    }, 3000);
+    </script>
+</body>
+</html>
