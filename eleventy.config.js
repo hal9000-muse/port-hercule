@@ -1,8 +1,9 @@
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
+  eleventyConfig.addPassthroughCopy("src/notices/**/*.{jpg,jpeg,png,gif,webp}");
   eleventyConfig.addCollection("notices", (collectionApi) =>
     collectionApi
-      .getFilteredByGlob("src/notices/*.html")
+      .getFilteredByGlob("src/notices/*/index.html")
       .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
   );
   eleventyConfig.addFilter("dateSlash", (date) => {
