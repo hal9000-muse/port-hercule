@@ -78,7 +78,8 @@
             <footer id="footer" class="content clearfix">
 {% if hero %}
                     <div id="pagination">
-                        <div class="loader"><div class="loader-bar"></div><div class="loader-bar"></div><div class="loader-bar"></div></div>
+                        {% if pagination and pagination.href.previous %}<a class="previous" href="{{ root }}{{ pagination.href.previous | replace('/', '', 1) }}">Previous<span class="bg"></span></a>{% endif %}
+                        {% if pagination and pagination.href.next %}<a class="next" href="{{ root }}{{ pagination.href.next | replace('/', '', 1) }}">Next<span class="bg"></span></a>{% endif %}
                     </div>
 {% endif %}
             </footer>

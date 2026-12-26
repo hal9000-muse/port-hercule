@@ -27,7 +27,3 @@ eleventyComputed:
   </div>
 </article>
 {% endfor %}
-<div id="pagination">
-  {% if pagination.href.previous %}<a class="previous" href="{{ root }}{{ pagination.href.previous | replace('/', '', 1) }}">Previous<span class="bg"></span></a>{% endif %}
-  {% if pagination.href.next %}<a class="next" href="{{ root }}{{ pagination.href.next | replace('/', '', 1) }}">Next<span class="bg"></span></a>{% endif %}
-</div>
