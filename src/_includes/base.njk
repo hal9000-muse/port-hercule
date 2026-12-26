@@ -75,13 +75,13 @@
                     </div> <!-- .main -->
                 </div> <!-- .container -->
             </section><!-- posts -->
-            <footer id="footer" class="content clearfix">
-{% if hero %}
-                    <div id="pagination">
-                        {% if pagination and pagination.href.previous %}<a class="previous" href="{{ root }}{{ pagination.href.previous | replace('/', '', 1) }}">Previous<span class="bg"></span></a>{% endif %}
-                        {% if pagination and pagination.href.next %}<a class="next" href="{{ root }}{{ pagination.href.next | replace('/', '', 1) }}">Next<span class="bg"></span></a>{% endif %}
-                    </div>
+{% if hero and pagination %}
+            <div id="pagination" class="content clearfix" style="max-width: 700px; margin: 0 auto; padding: 0 20px;">
+                {% if pagination.href.previous %}<a class="previous" style="color: #1f8a90;" href="{{ root }}{{ pagination.href.previous | replace('/', '', 1) }}">Previous<span class="bg" style="border-color: #1f8a90;"></span></a>{% endif %}
+                {% if pagination.href.next %}<a class="next" style="color: #1f8a90;" href="{{ root }}{{ pagination.href.next | replace('/', '', 1) }}">Next<span class="bg" style="border-color: #1f8a90;"></span></a>{% endif %}
+            </div>
 {% endif %}
+            <footer id="footer" class="content clearfix">
             </footer>
         </section>
     <!-- Photoswipe(begin) -->
