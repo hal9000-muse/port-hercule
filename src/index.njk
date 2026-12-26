@@ -3,22 +3,31 @@ layout: base.njk
 title: PORT HERCULE
 bodyClass: regular index-page
 currentPage: home
-root: ""
 hero: true
-permalink: /
+pagination:
+  data: collections.notices
+  size: 10
+  alias: items
+permalink: "{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+eleventyComputed:
+  root: "{% if pagination.pageNumber > 0 %}../../{% endif %}"
 ---
 <h1 class="headline">お知らせ</h1>
-{% for notice in collections.notices %}
+{% for notice in items %}
 <article class="homepage text not-page">
   <div class="post-wrapper clearfix">
     <section class="post">
       <div class="post-date">{{ notice.date | dateSlash }}</div>
       <div class="post-content">
         <div class="body-text"><h2>{{ notice.data.title }}</h2>
-{{ notice.templateContent | safe }}
+{{ notice.templateContent | replace('src="notices/', 'src="' + root + 'notices/') | replace('data-big-photo="notices/', 'data-big-photo="' + root + 'notices/') | safe }}
         </div>
       </div>
     </section>
   </div>
 </article>
 {% endfor %}
+<nav id="pagination">
+  {% if pagination.href.previous %}<a class="previous" href="{{ root }}{{ pagination.href.previous | replace('/', '', 1) }}">新しい記事</a>{% endif %}
+  {% if pagination.href.next %}<a class="next" href="{{ root }}{{ pagination.href.next | replace('/', '', 1) }}">過去の記事</a>{% endif %}
+</nav>
