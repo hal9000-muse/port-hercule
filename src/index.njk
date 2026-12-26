@@ -27,7 +27,7 @@ eleventyComputed:
   </div>
 </article>
 {% endfor %}
-<nav id="pagination">
-  {% if pagination.href.previous %}<a class="previous" href="{{ root }}{{ pagination.href.previous | replace('/', '', 1) }}">新しい記事</a>{% endif %}
-  {% if pagination.href.next %}<a class="next" href="{{ root }}{{ pagination.href.next | replace('/', '', 1) }}">過去の記事</a>{% endif %}
-</nav>
+<div id="pagination">
+  {% if pagination.href.previous %}<a class="previous" href="{{ root }}{{ pagination.href.previous | replace('/', '', 1) }}">Previous<span class="bg"></span></a>{% endif %}
+  {% if pagination.href.next %}<a class="next" href="{{ root }}{{ pagination.href.next | replace('/', '', 1) }}">Next<span class="bg"></span></a>{% endif %}
+</div>
