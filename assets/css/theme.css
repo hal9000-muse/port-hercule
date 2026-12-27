@@ -977,3 +977,22 @@
                 text-align: left;
             }
             /* Custom CSS */
+
+/* Tumblr NPF image rows (originally injected by Tumblr) */
+.npf_row {
+    display: flex;
+    gap: 5px;
+}
+.npf_col,
+.npf_row > figure {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.npf_row figure {
+    margin: 0;
+}
+.npf_row img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
